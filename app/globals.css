@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-brown-500 antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/50;
+  }
+  
+  .glass-dark {
+    @apply bg-brown-500/10 backdrop-blur-lg border border-brown-500/20;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(190, 140, 76, 0.15);
+  }
+  
+  .shadow-glow {
+    box-shadow: 0 0 30px rgba(255, 181, 197, 0.3);
+  }
+}
