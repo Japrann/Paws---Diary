@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { Accessory } from '@/lib/types';
+import { Accessory, AccessoryType } from '@/lib/types';
 
 interface AccessoriesProps {
   currentAccessory: Accessory;
@@ -11,12 +11,12 @@ interface AccessoriesProps {
   onSelect: (accessory: Accessory) => void;
 }
 
-const accessoryInfo: Record<Accessory, { emoji: string; name: string; description: string; friendshipRequired: number }> = {
+const accessoryInfo: Record<AccessoryType | 'none', { emoji: string; name: string; description: string; friendshipRequired: number }> = {
   hat: { emoji: '🎩', name: 'Top Hat', description: 'A classy hat for a classy pet', friendshipRequired: 20 },
   glasses: { emoji: '👓', name: 'Glasses', description: 'Smart and sophisticated', friendshipRequired: 40 },
   scarf: { emoji: '🧣', name: 'Scarf', description: 'Cozy and warm', friendshipRequired: 60 },
   crown: { emoji: '👑', name: 'Crown', description: 'Royal treatment', friendshipRequired: 100 },
-  null: { emoji: '', name: 'None', description: 'No accessory', friendshipRequired: 0 },
+  none: { emoji: '', name: 'None', description: 'No accessory', friendshipRequired: 0 },
 };
 
 export default function Accessories({ currentAccessory, unlockedAccessories, isOpen, onClose, onSelect }: AccessoriesProps) {
@@ -52,7 +52,7 @@ export default function Accessories({ currentAccessory, unlockedAccessories, isO
             
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {Object.entries(accessoryInfo).map(([key, info]) => {
-                if (key === 'null') return null;
+                if (key === 'none') return null;
                 const isUnlocked = unlockedAccessories.includes(key as Accessory);
                 const isSelected = currentAccessory === key;
                 

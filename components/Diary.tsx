@@ -31,7 +31,7 @@ export default function Diary({ entries, isOpen, onClose }: DiaryProps) {
             <div className="p-6 border-b border-beige-200 flex items-center justify-between">
               <h2 className="text-2xl font-bold text-brown-500 flex items-center gap-2">
                 <span>📖</span>
-                <span>Momo's Diary</span>
+                <span>Momo&apos;s Diary</span>
               </h2>
               <button
                 onClick={onClose}

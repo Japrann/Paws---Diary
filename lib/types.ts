@@ -2,7 +2,9 @@ export type Stat = 'hunger' | 'happiness' | 'energy' | 'friendship';
 
 export type Mood = 'happy' | 'sleepy' | 'angry' | 'sad' | 'excited' | 'shy' | 'lonely';
 
-export type Accessory = 'hat' | 'glasses' | 'scarf' | 'crown' | null;
+export type AccessoryType = 'hat' | 'glasses' | 'scarf' | 'crown';
+
+export type Accessory = AccessoryType | null;
 
 export interface PetStats {
   hunger: number;

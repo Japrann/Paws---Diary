@@ -42,11 +42,14 @@ export default function Home() {
       const now = new Date();
       if (now > loadedState.angerCooldown) {
         // Calm down automatically
-        updateState({
+        const newState = {
+          ...loadedState,
           isAngry: false,
           angerCooldown: null,
           wakeUpCount: 0,
-        });
+        };
+        setState(newState);
+        saveState(newState);
       }
     }
   }, []);
@@ -382,7 +385,7 @@ export default function Home() {
           transition={{ delay: 0.5 }}
           className="glass rounded-2xl p-5 shadow-soft mb-6"
         >
-          <h2 className="text-lg font-bold text-brown-500 mb-4">Momo's Stats</h2>
+          <h2 className="text-lg font-bold text-brown-500 mb-4">Momo&apos;s Stats</h2>
           <div className="grid grid-cols-2 gap-4">
             <StatBar
               label="Hunger"
